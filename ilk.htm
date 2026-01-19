@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Kalp Tıklama Yazısı</title>
+
+<style>
+    body {
+        margin: 0;
+        width: 100vw;
+        height: 100vh;
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Kalbi saran alan */
+    .heart-wrapper {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    /* Kalp */
+    .heart {
+        font-size: 120px;
+        animation: beat 0.8s infinite alternate;
+        user-select: none;
+    }
+
+    /* Beyaz yazı alanı */
+    .heart-wrapper::after {
+        content: "🤍";
+        position: absolute;
+        top: -90px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: white;
+        color: black;
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-size: 16px;
+        opacity: 0;
+        white-space: nowrap;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+        z-index: 999;
+    }
+
+    /* SADECE tıklayınca */
+    .heart-wrapper.active::after {
+        opacity: 1;
+    }
+
+    /* Kalp animasyonu */
+    @keyframes beat {
+        from { transform: scale(1); }
+        to   { transform: scale(1.35); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="heart-wrapper" id="heartBox">
+    <div class="heart">❤️</div>
+</div>
+
+<script>
+    const heartBox = document.getElementById("heartBox");
+
+    heartBox.addEventListener("click", () => {
+        heartBox.classList.toggle("active");
+    });
+</script>
+
+</body>
+</html>
